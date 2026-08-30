@@ -1,0 +1,52 @@
+package main
+
+import (
+	"flag"
+	"fmt"
+	"log"
+	"os"
+	"os/signal"
+	"syscall"
+
+	"github.com/servicefilter/servicefilter-go/internal"
+	"github.com/servicefilter/servicefilter-go/internal/components/commons"
+
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/credentials/insecure"
+)
+
+var (
+	addr         = flag.String("addr", "localhost:50051", "the address to connect to")
+	outboundPort = flag.Int("outboundPort", 50052, "The server port")
+)
+
+func main() {
+	flag.Parse()
+
+	conn, err := grpc.NewClient(*addr,
+		grpc.WithDefaultCallOptions(
+			grpc.ForceCodec(&commons.ByteCodec{}),
+		), grpc.WithTransportCredentials(insecure.NewCredentials()))
+	if err != nil {
+		log.Fatalf("did not connect: %v", err)
+	}
+
+	internal.RegisteChannelConn("test", conn)
+	internal.RegisterServiceChannel("test", "test")
+
+	stopCH := make(chan any, 1)
+
+	internal.StrartOutboundServer(stopCH, outboundPort)
+
+	sigCh := make(chan os.Signal, 1)
+	signal.Notify(sigCh, syscall.SIGINT, syscall.SIGTERM)
+
+	go func() {
+		select {
+		case sig := <-sigCh:
+			fmt.Printf("received signal: %v, shutting down...\n", sig)
+			stopCH <- sig
+		}
+	}()
+	<-sigCh
+}

@@ -1,0 +1,67 @@
+
+
+healthCheck:
+
+xds:
+
+otel:
+
+app:
+  id: hello-world
+  instance-id: hello-world-1
+
+inbound:
+  inputs:
+  - component: grpc-server
+    id: grpc-server-1
+    config:
+      address: :50055
+  # - component: mqttv5-consumer
+  # - component: task-local
+  interceptors:
+  - component: log-servicefilter-app-id
+    id: log-servicefilter-app-id-1
+    config: {}
+  outputs:
+    component: grpc-client
+    id: grpc-client-1
+    config:
+      address: 127.0.0.1:50051
+    # component: wasm
+
+# how can i config inbound wasm outbound wasm
+
+outbound:
+  inputs:
+    component: grpc-server
+    id: grpc-server-2
+    config:
+      address: :50052
+      # address: unix:///tmp/helloworld.sock
+  interceptors:
+  - component: log-servicefilter-app-id
+    id: log-servicefilter-app-id-2
+    config: {}
+  outputs:
+    - component: echo
+      id: echo
+    - component: grpc-client
+      id: default
+      config:
+        address: 127.0.0.1:50051
+    # - component: mqtt5-producer
+    #   id: mqtt5
+    #   config:
+    #     address:
+    # - component: nacos
+    #   id: nacos
+    #   config:
+    #     address:
+  service-2-output:
+    default-output: default
+    service-output:
+      echo: echo
+      hello-world:
+      another-service-registered-in-nacos: nacos
+
+

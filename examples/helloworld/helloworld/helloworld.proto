@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+option go_package = "github.com/servicefilter/servicefilter-go/examples/helloworld/helloworld";
+option java_multiple_files = true;
+option java_package = "io.servicefilter.examples.helloworld";
+option java_outer_classname = "HelloWorldProto";
+
+package helloworld;
+
+// The greeting service definition.
+service Greeter {
+  rpc Unary (HelloRequest) returns (HelloReply) {}
+
+  rpc ClientStream (stream HelloRequest) returns (HelloReply) {}
+
+  rpc ServerStream (HelloRequest) returns (stream HelloReply) {}
+
+  rpc BidiStream (stream HelloRequest) returns (stream HelloReply) {}
+}
+
+// The request message containing the user's name.
+message HelloRequest {
+  string name = 1;
+}
+
+// The response message containing the greetings
+message HelloReply {
+  string message = 1;
+}
