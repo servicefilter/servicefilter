@@ -9,6 +9,7 @@ otel:
 app:
   id: hello-world
   instance-id: hello-world-1
+  tags:
 
 inbound:
   inputs:
