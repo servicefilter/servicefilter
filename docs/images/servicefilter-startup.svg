@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" width="900" height="240" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <style>
+    .box { fill: #ffffff; stroke: #cfd6dd; stroke-width: 1.2; }
+    .box.hi { fill: #f4f8fb; stroke: #7fa8c9; }
+    .t { font-size: 13px; fill: #1f2933; }
+    .tb { font-size: 13px; font-weight: 600; fill: #0f172a; }
+    .s { font-size: 12px; fill: #52606d; }
+    .flow { stroke: #94a3b8; stroke-width: 1.4; fill: none; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="240" fill="#ffffff"/>
+
+  <rect class="box" x="30" y="50" width="150" height="54" rx="8"/>
+  <text class="tb" x="105" y="74" text-anchor="middle">Init</text>
+  <text class="t" x="105" y="92" text-anchor="middle">connect &amp; fetch config</text>
+
+  <rect class="box" x="220" y="50" width="200" height="54" rx="8"/>
+  <text class="tb" x="320" y="74" text-anchor="middle">health_check probe</text>
+  <text class="t" x="320" y="92" text-anchor="middle">poll until first pass</text>
+
+  <rect class="box" x="460" y="50" width="210" height="54" rx="8"/>
+  <text class="tb" x="565" y="74" text-anchor="middle">Start</text>
+  <text class="t" x="565" y="92" text-anchor="middle">open listeners, register, triggers</text>
+
+  <rect class="box hi" x="710" y="50" width="160" height="54" rx="8"/>
+  <text class="tb" x="790" y="74" text-anchor="middle">Running</text>
+  <text class="t" x="790" y="92" text-anchor="middle">serve traffic</text>
+
+  <line class="flow" x1="180" y1="77" x2="216" y2="77" marker-end="url(#a)"/>
+  <line class="flow" x1="420" y1="77" x2="456" y2="77" marker-end="url(#a)"/>
+  <line class="flow" x1="670" y1="77" x2="706" y2="77" marker-end="url(#a)"/>
+
+  <text class="s" x="30" y="150">readiness gate: before the probe passes — no listeners, no requests, no triggers</text>
+  <text class="s" x="30" y="170">gateway mode has no business app — Start directly, skipping the probe</text>
+</svg>

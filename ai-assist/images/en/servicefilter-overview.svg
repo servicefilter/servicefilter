@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 1010" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c62828"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1565c0"/>
+    </marker>
+    <style>
+      .ent   { fill:#f0f0f0; stroke:#666; stroke-width:1.5; }
+      .input { fill:#e3f2fd; stroke:#1976d2; stroke-width:1.5; }
+      .itc   { fill:#fff8e1; stroke:#f9a825; stroke-width:1.5; }
+      .hdl   { fill:#fce4ec; stroke:#c2185b; stroke-width:1.5; }
+      .outp  { fill:#e8f5e9; stroke:#2e7d32; stroke-width:1.5; }
+      .band  { font-size:14; font-weight:bold; fill:#555; }
+      .lbl   { font-size:12; fill:#666; }
+      .t     { font-size:13; }
+      .ts    { font-size:11; fill:#555; }
+      .flow  { stroke:#444; stroke-width:1.6; fill:none; marker-end:url(#arr); }
+      .dct   { stroke:#1565c0; stroke-width:1.5; fill:none; marker-end:url(#arrB); stroke-dasharray:5 4; }
+      .probe { stroke:#c62828; stroke-width:1.6; fill:none; marker-end:url(#arrR); stroke-dasharray:6 4; }
+      .oob   { stroke:#888; stroke-width:1.6; fill:none; marker-end:url(#arr); stroke-dasharray:2 4; }
+      .sep   { stroke:#bbb; stroke-width:1; stroke-dasharray:8 6; }
+    </style>
+  </defs>
+
+  <!-- opaque canvas: keeps the diagram readable on dark backgrounds -->
+  <rect x="0" y="0" width="1560" height="1010" fill="#ffffff"/>
+
+  <text x="780" y="30" font-size="18" font-weight="bold" text-anchor="middle" fill="#222">servicefilter Overview (4 traffic pipelines + admin placeholder section)</text>
+
+  <!-- left column entities -->
+  <rect class="ent" x="20" y="180" width="200" height="50" rx="8"/>
+  <text class="t" x="120" y="201" text-anchor="middle">External caller</text>
+  <text class="ts" x="120" y="219" text-anchor="middle">(service call)</text>
+
+  <rect class="ent" x="20" y="363" width="200" height="44" rx="8"/>
+  <text class="t" x="120" y="390" text-anchor="middle">External service (echo…)</text>
+
+  <rect class="ent" x="20" y="428" width="200" height="44" rx="8"/>
+  <text class="t" x="120" y="455" text-anchor="middle">Registry (nacos)</text>
+
+  <rect class="ent" x="20" y="508" width="200" height="44" rx="8"/>
+  <text class="t" x="120" y="535" text-anchor="middle">DB / MQ …</text>
+
+  <rect class="ent" x="20" y="640" width="200" height="48" rx="8"/>
+  <text class="t" x="120" y="660" text-anchor="middle">Browser / gRPC client</text>
+  <text class="ts" x="120" y="678" text-anchor="middle">(admin UI)</text>
+
+  <rect class="ent" x="20" y="931" width="200" height="44" rx="8"/>
+  <text class="t" x="120" y="958" text-anchor="middle">OTLP collector</text>
+
+  <!-- right column: local APP -->
+  <rect class="ent" x="1290" y="390" width="252" height="115" rx="8"/>
+  <text class="t" x="1416" y="432" text-anchor="middle" font-weight="bold">Local APP</text>
+  <text class="ts" x="1416" y="452" text-anchor="middle">plain gRPC server</text>
+  <text class="ts" x="1416" y="468" text-anchor="middle">(zero control-plane integration)</text>
+
+  <!-- servicefilter container -->
+  <rect x="270" y="56" width="980" height="940" rx="14" fill="#fafcff" stroke="#333" stroke-width="2"/>
+  <text x="760" y="80" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">servicefilter (sidecar process, companion to the application)</text>
+
+  <!-- legend (right-aligned, row 1 = boxes, row 2 = line styles) -->
+  <rect class="input" x="787" y="96" width="14" height="14"/><text class="ts" x="807" y="107">input</text>
+  <rect class="itc" x="856" y="96" width="14" height="14"/><text class="ts" x="876" y="107">interceptor chain</text>
+  <rect class="hdl" x="990" y="96" width="14" height="14"/><text class="ts" x="1010" y="107">final / local handler</text>
+  <rect class="outp" x="1167" y="96" width="14" height="14"/><text class="ts" x="1187" y="107">output</text>
+  <line class="flow" x1="722" y1="136" x2="762" y2="136"/><text class="ts" x="770" y="140">traffic flow</text>
+  <line class="probe" x1="858" y1="136" x2="898" y2="136"/><text class="ts" x="906" y="140">probe</text>
+  <line class="dct" x1="955" y1="136" x2="995" y2="136"/><text class="ts" x="1003" y="140">debug loop</text>
+  <line class="oob" x1="1081" y1="136" x2="1121" y2="136"/><text class="ts" x="1230" y="140" text-anchor="end">out-of-band</text>
+
+  <!-- ① inbound -->
+  <line class="sep" x1="282" y1="320" x2="1238" y2="320"/>
+  <text class="band" x="282" y="168">① inbound: external → local APP (tool_lstn_in = admin debug entry, full inbound path)</text>
+
+  <rect class="input" x="292" y="176" width="200" height="56" rx="6"/>
+  <text class="t" x="392" y="199" text-anchor="middle">input</text>
+  <text class="ts" x="392" y="217" text-anchor="middle">grpc_server/biz_lstn_in</text>
+
+  <rect class="input" x="292" y="244" width="200" height="56" rx="6"/>
+  <text class="t" x="392" y="267" text-anchor="middle">input (debug)</text>
+  <text class="ts" x="392" y="285" text-anchor="middle">grpc_server/tool_lstn_in</text>
+
+  <rect class="itc" x="560" y="200" width="170" height="64" rx="6"/>
+  <text class="t" x="645" y="227" text-anchor="middle">interceptor chain</text>
+  <text class="ts" x="645" y="245" text-anchor="middle">(configured)</text>
+
+  <rect class="hdl" x="790" y="200" width="180" height="64" rx="6"/>
+  <text class="t" x="880" y="227" text-anchor="middle">final handler</text>
+  <text class="ts" x="880" y="245" text-anchor="middle">route to local APP</text>
+
+  <rect class="outp" x="1020" y="200" width="190" height="64" rx="6"/>
+  <text class="t" x="1115" y="227" text-anchor="middle">output</text>
+  <text class="ts" x="1115" y="245" text-anchor="middle">grpc_client/default</text>
+
+  <path class="flow" d="M220,204 L288,204"/>
+  <text class="lbl" x="254" y="196" text-anchor="middle">TCP</text>
+  <path class="flow" d="M492,204 L526,204 L526,232 L556,232"/>
+  <path class="flow" style="marker-end:none" d="M492,272 L526,272 L526,232"/>
+  <path class="flow" d="M730,232 L786,232"/>
+  <path class="flow" d="M970,232 L1016,232"/>
+  <path class="flow" d="M1210,232 L1270,232 L1270,420 L1286,420"/>
+  <text class="lbl" x="1276" y="330">UDS</text>
+
+  <!-- ② outbound -->
+  <line class="sep" x1="282" y1="592" x2="1238" y2="592"/>
+  <text class="band" x="282" y="346">② outbound: local APP → external (routed by servicefilter-app-id)</text>
+
+  <rect class="input" x="1020" y="420" width="190" height="60" rx="6"/>
+  <text class="t" x="1115" y="445" text-anchor="middle">input</text>
+  <text class="ts" x="1115" y="465" text-anchor="middle">grpc_server/biz_lstn_out</text>
+
+  <rect class="input" x="1020" y="496" width="190" height="56" rx="6"/>
+  <text class="t" x="1115" y="519" text-anchor="middle">input (debug)</text>
+  <text class="ts" x="1115" y="537" text-anchor="middle">grpc_server/tool_lstn_out</text>
+
+  <rect class="itc" x="790" y="420" width="180" height="60" rx="6"/>
+  <text class="t" x="880" y="445" text-anchor="middle">interceptor chain</text>
+  <text class="ts" x="880" y="465" text-anchor="middle">(mock instance allowed)</text>
+
+  <rect class="hdl" x="550" y="420" width="190" height="60" rx="6"/>
+  <text class="t" x="645" y="445" text-anchor="middle">final handler</text>
+  <text class="ts" x="645" y="465" text-anchor="middle">service-2-output lookup</text>
+
+  <rect class="outp" x="292" y="360" width="200" height="50" rx="6"/>
+  <text class="ts" x="392" y="381" text-anchor="middle">output</text>
+  <text class="ts" x="392" y="397" text-anchor="middle">echo/echo_1</text>
+
+  <rect class="outp" x="292" y="425" width="200" height="50" rx="6"/>
+  <text class="ts" x="392" y="446" text-anchor="middle">output (channel)</text>
+  <text class="ts" x="392" y="462" text-anchor="middle">nacos/registry</text>
+
+  <rect class="outp" x="292" y="505" width="200" height="50" rx="6"/>
+  <text class="ts" x="392" y="526" text-anchor="middle">output (driver)</text>
+  <text class="ts" x="392" y="542" text-anchor="middle">mysql/main_db …</text>
+
+  <path class="flow" d="M1290,450 L1214,450"/>
+  <text class="lbl" x="1252" y="442" text-anchor="middle">UDS</text>
+  <path class="flow" d="M1020,450 L974,450"/>
+  <path class="flow" d="M1020,524 L930,524 L930,482"/>
+  <path class="flow" d="M790,450 L744,450"/>
+  <path class="flow" d="M550,450 L526,450 L526,385 L496,385"/>
+  <path class="flow" d="M550,450 L496,450"/>
+  <path class="flow" d="M550,450 L526,450 L526,530 L496,530"/>
+  <path class="flow" d="M292,385 L224,385"/>
+  <path class="flow" d="M292,450 L224,450"/>
+  <path class="flow" d="M292,530 L224,530"/>
+
+  <!-- ③ inner-inbound -->
+  <text class="band" x="282" y="622">③ inner-inbound: admin entry (admin service built in; admin config = page-extension placeholder)</text>
+
+  <rect class="input" x="292" y="632" width="200" height="60" rx="6"/>
+  <text class="t" x="392" y="657" text-anchor="middle">input</text>
+  <text class="ts" x="392" y="677" text-anchor="middle">grpc_server/admin_lstn</text>
+
+  <rect class="itc" x="560" y="632" width="170" height="60" rx="6"/>
+  <text class="t" x="645" y="657" text-anchor="middle">interceptor chain</text>
+  <text class="ts" x="645" y="677" text-anchor="middle">(configured)</text>
+
+  <rect class="hdl" x="790" y="628" width="420" height="68" rx="6"/>
+  <text class="t" x="1000" y="654" text-anchor="middle">local handler: admin registry</text>
+  <text class="ts" x="1000" y="674" text-anchor="middle">built-in APIs + page extensions</text>
+
+  <path class="flow" d="M220,664 L288,664"/>
+  <path class="flow" d="M492,662 L556,662"/>
+  <path class="flow" d="M730,662 L786,662"/>
+
+  <!-- admin debug: handler → inner-outbound trigger; egress → tool listeners (blue/red horizontals inside band 4, below the title) -->
+  <path class="dct" d="M1115,696 L1115,809"/>
+  <text class="ts" x="1240" y="720" text-anchor="end" fill="#1565c0">admin debug call</text>
+  <path class="dct" d="M292,828 L256,828 L256,272 L288,272"/>
+  <path class="dct" d="M340,813 L340,778 L1265,778 L1265,524 L1214,524"/>
+  <line class="sep" x1="282" y1="744" x2="1238" y2="744"/>
+
+  <!-- ④ inner-outbound (right → left: callers at right, egress to the outside) -->
+  <text class="band" x="282" y="761">④ inner-outbound: unified egress for all internal callers, incl. admin debug — no input, independent output</text>
+
+  <rect class="outp" x="292" y="813" width="200" height="60" rx="6"/>
+  <text class="t" x="392" y="838" text-anchor="middle">output (independent)</text>
+  <text class="ts" x="392" y="858" text-anchor="middle">generic egress channel</text>
+
+  <rect class="itc" x="660" y="818" width="170" height="50" rx="6"/>
+  <text class="t" x="745" y="838" text-anchor="middle">interceptor chain</text>
+  <text class="ts" x="745" y="856" text-anchor="middle">(configured)</text>
+
+  <rect class="ent" x="1005" y="813" width="220" height="60" rx="6" fill="#f5f5f5"/>
+  <text class="t" x="1115" y="838" text-anchor="middle">trigger (no listener)</text>
+  <text class="ts" x="1115" y="858" text-anchor="middle">via in-process SDK facade</text>
+
+  <path class="flow" d="M1005,843 L834,843"/>
+  <path class="flow" d="M660,843 L496,843"/>
+
+  <!-- output reaches external targets and local APP -->
+  <path class="flow" d="M292,858 L240,858 L240,572 L120,572 L120,556"/>
+  <path class="probe" d="M392,813 L392,794 L1405,794 L1405,509"/>
+
+  <!-- ⑤ extensions -->
+  <line class="sep" x1="282" y1="883" x2="1238" y2="883"/>
+  <text class="band" x="282" y="908">⑤ extensions (enabled by service.extensions)</text>
+
+  <rect class="itc" x="292" y="923" width="200" height="60" rx="6"/>
+  <text class="t" x="392" y="948" text-anchor="middle">extension: otlp</text>
+  <text class="ts" x="392" y="966" text-anchor="middle">built-in SDK, out-of-band</text>
+
+  <rect class="itc" x="1020" y="923" width="190" height="60" rx="6"/>
+  <text class="t" x="1115" y="943" text-anchor="middle">extension: health_check</text>
+  <text class="ts" x="1115" y="960" text-anchor="middle">probes local APP</text>
+  <text class="ts" x="1115" y="975" text-anchor="middle">via inner-outbound</text>
+
+  <path class="probe" d="M1115,923 L1115,877"/>
+  <text class="lbl" x="1105" y="896" text-anchor="end" fill="#c62828">readiness / health probe</text>
+  <path class="oob" d="M292,953 L224,953"/>
+</svg>

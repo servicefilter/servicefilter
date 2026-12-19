@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="carr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#666"/>
+    </marker>
+    <style>
+      .zone { fill:#fbfbfb; stroke:#d0d0d0; stroke-width:1.2; }
+      .card { fill:#ffffff; stroke:#9aa7b8; stroke-width:1.2; }
+      .card.hi  { fill:#f4f8ff; stroke:#5b7fb5; }
+      .card.hdr { fill:#fff8e1; stroke:#f0b429; }
+      .zt { font-size:14; font-weight:bold; fill:#1f2d3d; }
+      .ct { font-size:13; font-weight:bold; fill:#1f2d3d; }
+      .t  { font-size:13; fill:#333; }
+      .s  { font-size:12; fill:#666; }
+      .flow { stroke:#666; stroke-width:1.6; fill:none; marker-end:url(#carr); }
+      .fl { font-size:12; fill:#555; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1440" height="900" fill="#ffffff"/>
+
+  <text x="40" y="38" font-size="18" font-weight="bold" fill="#222">servicefilter Concepts</text>
+  <text class="s" x="40" y="62">Numbers ①–⑩ match the table below; traffic flow is shown in servicefilter-overview.svg</text>
+
+  <!-- zone 1: definitions -->
+  <rect class="zone" x="40" y="78" width="1360" height="182" rx="10"/>
+  <text class="zt" x="58" y="104">Definitions — components are declared here (type/instance) with their config</text>
+
+  <rect class="card" x="58" y="114" width="310" height="128" rx="8"/>
+  <text class="ct" x="74" y="140">① input · traffic entry</text>
+  <text class="t" x="74" y="164">Each instance is a listener or trigger</text>
+  <text class="t" x="74" y="186">e.g. gRPC listener, message consumer</text>
+
+  <rect class="card" x="388" y="114" width="310" height="128" rx="8"/>
+  <text class="ct" x="404" y="140">② interceptor · chain step</text>
+  <text class="t" x="404" y="164">Processes requests step by step; may short-circuit</text>
+  <text class="t" x="404" y="186">Chain position decides when it runs</text>
+
+  <rect class="card" x="718" y="114" width="310" height="128" rx="8"/>
+  <text class="ct" x="734" y="140">③ output · egress / driver</text>
+  <text class="t" x="734" y="164">Connects to target and executes the request</text>
+  <text class="t" x="734" y="186">gRPC proxy forward, or direct driver to DB/MQ</text>
+
+  <rect class="card" x="1048" y="114" width="334" height="128" rx="8"/>
+  <text class="ct" x="1064" y="140">④ extension · own feature module</text>
+  <text class="t" x="1064" y="164">servicefilter's own features,</text>
+  <text class="t" x="1064" y="186">e.g. health probe, telemetry export</text>
+  <text class="t" x="1064" y="208">Off any pipeline; enabled via list</text>
+
+  <path class="flow" d="M720,260 L720,300"/>
+  <text class="fl" x="736" y="286">referenced by id</text>
+
+  <!-- zone 2: assembly -->
+  <rect class="zone" x="40" y="302" width="1360" height="300" rx="10"/>
+  <text class="zt" x="58" y="328">Assembly (service: section) — references only, no config; all four pipelines share one shape</text>
+
+  <rect class="card hi" x="58" y="344" width="310" height="110" rx="8"/>
+  <text class="ct" x="74" y="370">⑤ inbound pipeline</text>
+  <text class="t" x="74" y="394">external request → chain</text>
+  <text class="t" x="74" y="416">→ forward to local APP</text>
+
+  <rect class="card hi" x="388" y="344" width="310" height="110" rx="8"/>
+  <text class="ct" x="404" y="370">⑤ outbound pipeline</text>
+  <text class="t" x="404" y="394">app call → chain → lookup</text>
+  <text class="t" x="404" y="416">→ selected output</text>
+
+  <rect class="card hi" x="718" y="344" width="310" height="110" rx="8"/>
+  <text class="ct" x="734" y="370">⑤ inner-inbound pipeline</text>
+  <text class="t" x="734" y="394">admin request → chain</text>
+  <text class="t" x="734" y="416">→ local handler (admin)</text>
+
+  <rect class="card hi" x="1048" y="344" width="334" height="110" rx="8"/>
+  <text class="ct" x="1064" y="370">⑤ inner-outbound pipeline</text>
+  <text class="t" x="1064" y="394">no input; triggered by internal code</text>
+  <text class="t" x="1064" y="416">→ independent output (unified egress)</text>
+
+  <rect class="card" x="58" y="470" width="334" height="110" rx="8"/>
+  <text class="ct" x="74" y="496">⑥ admin · management plane</text>
+  <text class="t" x="74" y="518">manages itself; built-in debug tool</text>
+  <text class="t" x="74" y="538">(like Postman / MySQL Workbench)</text>
+
+  <rect class="card" x="412" y="470" width="430" height="110" rx="8"/>
+  <text class="ct" x="428" y="496">⑦ service-2-output · routing table</text>
+  <text class="t" x="428" y="520">target app-id → output instance</text>
+  <text class="t" x="428" y="542">miss → fallback output; neither → error</text>
+
+  <rect class="card" x="862" y="470" width="240" height="110" rx="8"/>
+  <text class="ct" x="878" y="496">service.extensions</text>
+  <text class="t" x="878" y="520">enable list</text>
+  <text class="t" x="878" y="542">only listed ones are instantiated</text>
+
+  <rect class="card" x="1122" y="470" width="260" height="110" rx="8"/>
+  <text class="ct" x="1138" y="496">reference rules</text>
+  <text class="t" x="1138" y="520">define: type/instance</text>
+  <text class="t" x="1138" y="542">reference: instance name</text>
+
+  <path class="flow" d="M720,602 L720,642"/>
+  <text class="fl" x="736" y="628">runtime consumes this config</text>
+
+  <!-- zone 3: runtime -->
+  <rect class="zone" x="40" y="644" width="1360" height="232" rx="10"/>
+  <text class="zt" x="58" y="670">Runtime — identity headers &amp; readiness gate</text>
+
+  <rect class="card hdr" x="58" y="686" width="310" height="94" rx="8"/>
+  <text class="ct" x="74" y="712">⑧ servicefilter-app-id</text>
+  <text class="t" x="74" y="734">target resource id for this call</text>
+  <text class="t" x="74" y="756">only on app → local hop</text>
+
+  <rect class="card hdr" x="388" y="686" width="310" height="94" rx="8"/>
+  <text class="ct" x="404" y="712">⑧ caller-app-id</text>
+  <text class="t" x="404" y="734">caller app id (= local app.id)</text>
+  <text class="t" x="404" y="756">injected by local servicefilter</text>
+
+  <rect class="card hdr" x="718" y="686" width="310" height="94" rx="8"/>
+  <text class="ct" x="734" y="712">⑧ callee-app-id</text>
+  <text class="t" x="734" y="734">target app id (= routed target)</text>
+  <text class="t" x="734" y="756">injected with caller, carried across hops</text>
+
+  <rect class="card" x="1048" y="686" width="334" height="94" rx="8"/>
+  <text class="ct" x="1064" y="712">⑨ readiness gate</text>
+  <text class="t" x="1064" y="734">before probe passes: no listener,</text>
+  <text class="t" x="1064" y="756">no requests, no cron/consumer trigger</text>
+
+  <rect class="card" x="58" y="800" width="1324" height="60" rx="8"/>
+  <text class="ct" x="74" y="824">⑩ APP &amp; app.id</text>
+  <text class="t" x="74" y="846">APP: local business app, plain gRPC server, no code written for servicefilter    app.id: the app's identity, source of caller/callee</text>
+</svg>
