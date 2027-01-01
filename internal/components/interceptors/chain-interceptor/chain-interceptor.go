@@ -56,6 +56,18 @@ func ServicefilterOutBoundStreamHandler(md *metadata.MD, stream grpc.ServerStrea
 
 	appID := appIDs[0]
 
+	// TODO
+	// invoker
+	// single-invocation invoker(failfast)
+	// retryable invoker(failover)
+
+	// find output request struct
+	// appID, md, map[string]interface{}
+	// LoadBalancer (RoundRobinLoadBalancer, RandomLoadBalancer)
+	// ServiceInstanceListSupplier (RetryAwareServiceInstanceListSupplier, WeightedServiceInstanceListSupplier) https://github.com/spring-cloud/spring-cloud-commons/blob/main/spring-cloud-loadbalancer/src/main/java/org/springframework/cloud/loadbalancer/core/ServiceInstanceListSupplier.java
+	//  OverlayNamespaceServiceInstanceListSupplier https://github.com/seal90/overlay-namespace
+	// DiscoveryClient (CompositeDiscoveryClient, OutputDiscoveryClient ...) https://github.com/spring-cloud/spring-cloud-commons/blob/main/spring-cloud-commons/src/main/java/org/springframework/cloud/client/discovery/composite/CompositeDiscoveryClient.java
+
 	output, err := findByAppID(appID)
 	if err != nil {
 		return err
