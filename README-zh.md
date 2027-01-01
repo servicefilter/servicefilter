@@ -211,3 +211,4 @@ service:                                                 # 装配区
 
 - 示例：[`examples/helloworld`](./examples/helloworld)
 - 想法： [`idea`](ai-assist/idea.md)
+- 来自 spring service client 的想法: [`service-client-spring`](https://github.com/seal90/service-client-spring)

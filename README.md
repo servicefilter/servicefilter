@@ -211,3 +211,4 @@ At runtime: the one-time readiness determination and continuous health sampling 
 
 - Example: [`examples/helloworld`](./examples/helloworld)
 - Idea: [`idea`](ai-assist/idea.md)
+- Idea from spring service client: [`service-client-spring`](https://github.com/seal90/service-client-spring)
